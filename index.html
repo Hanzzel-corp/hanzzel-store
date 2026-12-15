@@ -247,7 +247,30 @@
       .hero h2{font-size:24px}
     }
     @media(max-width:380px){.topbar nav{grid-template-columns:1fr}.topbar nav #langToggle{grid-column:auto}}
-  </style>
+  
+/* Store editorial catalog: scoped to commercial sections */
+#libros,#consultoria,#comprar,#proximas{scroll-margin-top:155px}
+.store-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.store-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.store-steps>div{border:1px solid #84958d55;border-radius:10px;padding:12px}
+#grid-books{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+#grid-books .card,#grid-consult .card{background:#f6f5f0;color:#24282d;border:1px solid #d8ddd5;border-radius:10px;box-shadow:none}
+#grid-books .in,#grid-consult .in{display:flex;flex-direction:column;gap:8px;flex:1;padding:16px}
+#grid-books .desc,#grid-consult .desc,#grid-books .muted,#grid-consult .muted{color:#48534f;margin:0}
+#grid-books .price,#grid-consult .price{font-size:1.4rem;color:#24282d;margin-top:auto}
+.catalog-cover{background:var(--cover);color:#fff;padding:22px;min-height:160px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.catalog-cover small{font-weight:650;letter-spacing:.12em;font-size:.7rem}
+.catalog-cover strong{font-size:clamp(1.1rem,3vw,1.55rem);line-height:1.2}
+.catalog-tag{font-size:.75rem;font-weight:650;color:#385b4e}
+#grid-books .btn,#grid-consult .btn{background:#354f45;color:#fff;justify-content:center;text-align:center;font-size:.85rem}
+#grid-books .ghost,#grid-consult .ghost{background:transparent;color:#354f45;border:1px solid #476b5d}
+#grid-books .catalog-link{color:#365b4e;font-size:.85rem;text-underline-offset:3px}
+#grid-books .btn:focus-visible,#grid-consult .btn:focus-visible,.store-actions a:focus-visible{outline:3px solid #b58c5e;outline-offset:3px}
+#grid-consult{grid-template-columns:1fr}
+#grid-consult .in{max-width:760px}
+@media(max-width:680px){#libros,#consultoria,#comprar,#proximas{scroll-margin-top:20px}.store-actions a{flex:1 1 140px;justify-content:center}.topbar nav a{min-height:36px}header{position:static}}
+
+</style>
 <meta property="og:site_name" content="Hanzzel Corp">
 <meta property="og:image:alt" content="Hanzzel Store — catálogo de libros digitales y consultoría de Hanzzel Corp">
 <meta name="twitter:image:alt" content="Hanzzel Store — catálogo de productos digitales">
@@ -267,15 +290,16 @@
         <a href="#consultoria" data-es="Consultoría" data-en="Consulting">Consultoría</a>
         <a href="#proximas" data-es="Próximas secciones" data-en="Coming soon">Próximas secciones</a>
         <a href="#comprar" data-es="Cómo comprar" data-en="How to buy">Cómo comprar</a>
-      </nav>
+      <a href="/">Portfolio</a><a href="/partnerships/">Alianzas</a></nav>
     </div>
   </header>
 
   <section class="wrap hero">
     <h2 data-es="Conocimiento NCT para construir el futuro" data-en="NCT knowledge for practical innovation">Conocimiento NCT para construir el futuro</h2>
     <p class="muted" data-es="Cinco libros digitales y consultoría individual en NCT, inteligencia artificial y automatización. Para comprar un libro: realizá el pago por PayPal y luego enviá la solicitud y el comprobante por email. La entrega se realiza después de verificar el pago." data-en="Five digital books and individual consulting in NCT, artificial intelligence and automation. To buy a book, pay through PayPal, then email the order request and payment receipt. Delivery follows payment verification.">Cinco libros digitales y consultoría individual en NCT, inteligencia artificial y automatización. Para comprar un libro: realizá el pago por PayPal y luego enviá la solicitud y el comprobante por email. La entrega se realiza después de verificar el pago.</p>
-    <div class="kpis" style="margin-top:10px">
-      <span class="pill" data-es="100% estático · GitHub Pages" data-en="100% static · GitHub Pages">100% estático · GitHub Pages</span>
+    <div class="store-actions"><a class="btn" href="#libros">Explorar libros</a><a class="btn ghost" href="#consultoria">Consultoría técnica</a><a class="btn ghost" href="/partnerships/">Alianzas</a></div>
+<div class="kpis" style="margin-top:10px">
+      <span class="pill">5 títulos digitales</span>
       <span class="pill" data-es="Pagos vía PayPal" data-en="PayPal payments">Pagos vía PayPal</span>
       <span class="pill" data-es="Entrega por email" data-en="Email delivery">Entrega por email</span>
     </div>
@@ -287,24 +311,23 @@
       <button class="btn ghost" id="copyMail" style="margin-left:8px" data-es="Copiar email PayPal" data-en="Copy PayPal email">Copiar email PayPal</button>
     </div>
 
-    <div class="section" id="libros">
+    <div class="store-steps" aria-label="Pasos de compra"><div><strong>01 · Elegí</strong><p class="muted">Compará títulos y confirmá idioma o contenido si tenés dudas.</p></div><div><strong>02 · Pagá</strong><p class="muted">Usá PayPal y el precio publicado; verificá el destinatario antes de enviar.</p></div><div><strong>03 · Recibí</strong><p class="muted">Enviá el pedido por correo y adjuntá el comprobante. Entrega tras verificarlo.</p></div></div>
+<div class="section" id="libros">
       <h3 data-es="Libros (5 títulos)" data-en="Books (5 titles)">Libros (5 títulos)</h3>
-      <p class="muted" data-es="Después de realizar el pago por PayPal, presioná “Enviar solicitud y comprobante” y adjuntá el comprobante en el email. El PDF se envía después de verificar el pago; no hay descargas públicas." data-en="After paying through PayPal, select “Send order and receipt” and attach the receipt to the email. The PDF is sent after payment verification; no public downloads are available.">Después de realizar el pago por PayPal, presioná “Enviar solicitud y comprobante” y adjuntá el comprobante en el email. El PDF se envía después de verificar el pago; no hay descargas públicas.</p>
+      <p class="muted">Explorá el catálogo, consultá antes de pagar y luego enviá el pedido y comprobante. Las imágenes de catálogo son ilustrativas; confirmá el idioma del libro y el plazo de entrega por correo.</p>
       <div class="grid" id="grid-books">
-      <article class="card"><div class="in"><h4 class="title">NCT — Fundamentos</h4><p class="desc">Marco NCT: axiomas, estructura y ejemplos.</p><div class="price">USD 12.99</div><p class="muted">Libro digital · Solicitud por email</p><a class="btn" href="mailto:zamorajose03@gmail.com?subject=Pedido%3A%20NCT%20%E2%80%94%20Fundamentos">Enviar solicitud y comprobante</a></div></article>
-      <article class="card"><div class="in"><h4 class="title">Curvibits Cuánticos — Modelo y aplicaciones</h4><p class="desc">Curvatura, acoplamiento y dinámica CQ en práctica.</p><div class="price">USD 9.99</div><p class="muted">Libro digital · Solicitud por email</p><a class="btn" href="mailto:zamorajose03@gmail.com?subject=Pedido%3A%20Curvibits%20Cu%C3%A1nticos">Enviar solicitud y comprobante</a></div></article>
-      <article class="card"><div class="in"><h4 class="title">La Quinta Fuerza — Información como energía</h4><p class="desc">La información como principio organizador y energético.</p><div class="price">USD 8.99</div><p class="muted">Libro digital · Solicitud por email</p><a class="btn" href="mailto:zamorajose03@gmail.com?subject=Pedido%3A%20La%20Quinta%20Fuerza">Enviar solicitud y comprobante</a></div></article>
-      <article class="card"><div class="in"><h4 class="title">Bot de Telegram — Automatización paso a paso</h4><p class="desc">Guía práctica para crear y desplegar tu bot.</p><div class="price">USD 6.99</div><p class="muted">Libro digital · Solicitud por email</p><a class="btn" href="mailto:zamorajose03@gmail.com?subject=Pedido%3A%20Bot%20de%20Telegram">Enviar solicitud y comprobante</a></div></article>
-      <article class="card"><div class="in"><h4 class="title">Valuación Comercial SD — Método práctico</h4><p class="desc">Framework para estimar valor comercial y escenarios.</p><div class="price">USD 7.99</div><p class="muted">Libro digital · Solicitud por email</p><a class="btn" href="mailto:zamorajose03@gmail.com?subject=Pedido%3A%20Valuaci%C3%B3n%20Comercial%20SD">Enviar solicitud y comprobante</a></div></article>
-      </div>
-    </div>
-
-    <div class="section" id="consultoria">
+<article class="card" id="book-nct"><div class="catalog-cover" style="--cover:#476b5d" aria-hidden="true"><small>HANZZEL CORP · 01</small><strong>NCT — Fundamentos</strong><small>ARTE DE CATÁLOGO · LIBRO DIGITAL</small></div><div class="in"><span class="catalog-tag">Marco conceptual · Investigación</span><h4 class="title">NCT — Fundamentos</h4><p class="desc">Marco NCT: axiomas, estructura y ejemplos.</p><a class="catalog-link" href="/research/nct-dossiers/">Investigación pública relacionada (no es un extracto del libro)</a><div class="price">USD 12.99</div><p class="muted">PDF digital · Entrega por email</p><a class="btn ghost" href="mailto:zamorajose03@gmail.com?subject=Consulta%20de%20libro%3A%20NCT%20%E2%80%94%20Fundamentos&amp;body=Hola%20Hanzzel%2C%0AQuisiera%20confirmar%20el%20idioma%2C%20contenido%20y%20plazo%20estimado%20de%20entrega%20de%20NCT%20%E2%80%94%20Fundamentos%20(USD%2012.99)%20antes%20de%20pagar.%0AGracias.">Consultar antes de comprar</a><a class="btn" href="mailto:zamorajose03@gmail.com?subject=Pedido%3A%20NCT%20%E2%80%94%20Fundamentos&amp;body=Hola%20Hanzzel%2C%0ALibro%3A%20NCT%20%E2%80%94%20Fundamentos%0APrecio%20publicado%3A%20USD%2012.99%0AEmail%20de%20entrega%3A%0AComprobante%3A%20adjuntar%20manualmente%20despu%C3%A9s%20del%20pago.%0AGracias.">Enviar pedido pagado y comprobante</a></div></article>
+<article class="card" id="book-curvibits"><div class="catalog-cover" style="--cover:#526b82" aria-hidden="true"><small>HANZZEL CORP · 02</small><strong>Curvibits Cuánticos — Modelo y aplicaciones</strong><small>ARTE DE CATÁLOGO · LIBRO DIGITAL</small></div><div class="in"><span class="catalog-tag">Modelo experimental</span><h4 class="title">Curvibits Cuánticos — Modelo y aplicaciones</h4><p class="desc">Curvatura, acoplamiento y dinámica CQ en práctica.</p><a class="catalog-link" href="/research/nct-dossiers/">Investigación pública relacionada (no es un extracto del libro)</a><div class="price">USD 9.99</div><p class="muted">PDF digital · Entrega por email</p><a class="btn ghost" href="mailto:zamorajose03@gmail.com?subject=Consulta%20de%20libro%3A%20Curvibits%20Cu%C3%A1nticos%20%E2%80%94%20Modelo%20y%20aplicaciones&amp;body=Hola%20Hanzzel%2C%0AQuisiera%20confirmar%20el%20idioma%2C%20contenido%20y%20plazo%20estimado%20de%20entrega%20de%20Curvibits%20Cu%C3%A1nticos%20%E2%80%94%20Modelo%20y%20aplicaciones%20(USD%209.99)%20antes%20de%20pagar.%0AGracias.">Consultar antes de comprar</a><a class="btn" href="mailto:zamorajose03@gmail.com?subject=Pedido%3A%20Curvibits%20Cu%C3%A1nticos%20%E2%80%94%20Modelo%20y%20aplicaciones&amp;body=Hola%20Hanzzel%2C%0ALibro%3A%20Curvibits%20Cu%C3%A1nticos%20%E2%80%94%20Modelo%20y%20aplicaciones%0APrecio%20publicado%3A%20USD%209.99%0AEmail%20de%20entrega%3A%0AComprobante%3A%20adjuntar%20manualmente%20despu%C3%A9s%20del%20pago.%0AGracias.">Enviar pedido pagado y comprobante</a></div></article>
+<article class="card" id="book-quinta-fuerza"><div class="catalog-cover" style="--cover:#886b52" aria-hidden="true"><small>HANZZEL CORP · 03</small><strong>La Quinta Fuerza — Información como energía</strong><small>ARTE DE CATÁLOGO · LIBRO DIGITAL</small></div><div class="in"><span class="catalog-tag">Hipótesis de investigación</span><h4 class="title">La Quinta Fuerza — Información como energía</h4><p class="desc">La información como principio organizador y energético.</p><a class="catalog-link" href="/research/nct-dossiers/">Investigación pública relacionada (no es un extracto del libro)</a><div class="price">USD 8.99</div><p class="muted">PDF digital · Entrega por email</p><a class="btn ghost" href="mailto:zamorajose03@gmail.com?subject=Consulta%20de%20libro%3A%20La%20Quinta%20Fuerza%20%E2%80%94%20Informaci%C3%B3n%20como%20energ%C3%ADa&amp;body=Hola%20Hanzzel%2C%0AQuisiera%20confirmar%20el%20idioma%2C%20contenido%20y%20plazo%20estimado%20de%20entrega%20de%20La%20Quinta%20Fuerza%20%E2%80%94%20Informaci%C3%B3n%20como%20energ%C3%ADa%20(USD%208.99)%20antes%20de%20pagar.%0AGracias.">Consultar antes de comprar</a><a class="btn" href="mailto:zamorajose03@gmail.com?subject=Pedido%3A%20La%20Quinta%20Fuerza%20%E2%80%94%20Informaci%C3%B3n%20como%20energ%C3%ADa&amp;body=Hola%20Hanzzel%2C%0ALibro%3A%20La%20Quinta%20Fuerza%20%E2%80%94%20Informaci%C3%B3n%20como%20energ%C3%ADa%0APrecio%20publicado%3A%20USD%208.99%0AEmail%20de%20entrega%3A%0AComprobante%3A%20adjuntar%20manualmente%20despu%C3%A9s%20del%20pago.%0AGracias.">Enviar pedido pagado y comprobante</a></div></article>
+<article class="card" id="book-bot-telegram"><div class="catalog-cover" style="--cover:#4e6a70" aria-hidden="true"><small>HANZZEL CORP · 04</small><strong>Bot de Telegram — Automatización paso a paso</strong><small>ARTE DE CATÁLOGO · LIBRO DIGITAL</small></div><div class="in"><span class="catalog-tag">Guía práctica · Automatización</span><h4 class="title">Bot de Telegram — Automatización paso a paso</h4><p class="desc">Guía práctica para crear y desplegar tu bot.</p><div class="price">USD 6.99</div><p class="muted">PDF digital · Entrega por email</p><a class="btn ghost" href="mailto:zamorajose03@gmail.com?subject=Consulta%20de%20libro%3A%20Bot%20de%20Telegram%20%E2%80%94%20Automatizaci%C3%B3n%20paso%20a%20paso&amp;body=Hola%20Hanzzel%2C%0AQuisiera%20confirmar%20el%20idioma%2C%20contenido%20y%20plazo%20estimado%20de%20entrega%20de%20Bot%20de%20Telegram%20%E2%80%94%20Automatizaci%C3%B3n%20paso%20a%20paso%20(USD%206.99)%20antes%20de%20pagar.%0AGracias.">Consultar antes de comprar</a><a class="btn" href="mailto:zamorajose03@gmail.com?subject=Pedido%3A%20Bot%20de%20Telegram%20%E2%80%94%20Automatizaci%C3%B3n%20paso%20a%20paso&amp;body=Hola%20Hanzzel%2C%0ALibro%3A%20Bot%20de%20Telegram%20%E2%80%94%20Automatizaci%C3%B3n%20paso%20a%20paso%0APrecio%20publicado%3A%20USD%206.99%0AEmail%20de%20entrega%3A%0AComprobante%3A%20adjuntar%20manualmente%20despu%C3%A9s%20del%20pago.%0AGracias.">Enviar pedido pagado y comprobante</a></div></article>
+<article class="card" id="book-valuacion-sd"><div class="catalog-cover" style="--cover:#6e6878" aria-hidden="true"><small>HANZZEL CORP · 05</small><strong>Valuación Comercial SD — Método práctico</strong><small>ARTE DE CATÁLOGO · LIBRO DIGITAL</small></div><div class="in"><span class="catalog-tag">Método práctico · Negocios</span><h4 class="title">Valuación Comercial SD — Método práctico</h4><p class="desc">Framework para estimar valor comercial y escenarios.</p><div class="price">USD 7.99</div><p class="muted">PDF digital · Entrega por email</p><a class="btn ghost" href="mailto:zamorajose03@gmail.com?subject=Consulta%20de%20libro%3A%20Valuaci%C3%B3n%20Comercial%20SD%20%E2%80%94%20M%C3%A9todo%20pr%C3%A1ctico&amp;body=Hola%20Hanzzel%2C%0AQuisiera%20confirmar%20el%20idioma%2C%20contenido%20y%20plazo%20estimado%20de%20entrega%20de%20Valuaci%C3%B3n%20Comercial%20SD%20%E2%80%94%20M%C3%A9todo%20pr%C3%A1ctico%20(USD%207.99)%20antes%20de%20pagar.%0AGracias.">Consultar antes de comprar</a><a class="btn" href="mailto:zamorajose03@gmail.com?subject=Pedido%3A%20Valuaci%C3%B3n%20Comercial%20SD%20%E2%80%94%20M%C3%A9todo%20pr%C3%A1ctico&amp;body=Hola%20Hanzzel%2C%0ALibro%3A%20Valuaci%C3%B3n%20Comercial%20SD%20%E2%80%94%20M%C3%A9todo%20pr%C3%A1ctico%0APrecio%20publicado%3A%20USD%207.99%0AEmail%20de%20entrega%3A%0AComprobante%3A%20adjuntar%20manualmente%20despu%C3%A9s%20del%20pago.%0AGracias.">Enviar pedido pagado y comprobante</a></div></article>
+</div>
+</div>
+<div class="section" id="consultoria">
       <h3 data-es="Consultoría" data-en="Consulting">Consultoría</h3>
-      <div class="grid" id="grid-consult"><article class="card"><div class="in"><h4 class="title">Consultoría 1h — NCT/IA</h4><p class="desc">Sesión 1:1 vía Meet/Telegram. Coordinamos por email.</p><div class="price">USD 45.00</div><a class="btn" href="mailto:zamorajose03@gmail.com?subject=Consulta%20de%20consultor%C3%ADa%20Hanzzel">Consultar por email</a></div></article></div>
-    </div>
-
-    <div class="section" id="proximas">
+      <div class="grid" id="grid-consult"><article class="card"><div class="in"><span class="catalog-tag">CONSULTORÍA TÉCNICA INDIVIDUAL</span><h4 class="title">Consultoría de una hora — NCT / IA</h4><p class="desc">Conversá sobre una consulta técnica concreta de IA local, automatización o investigación NCT experimental. Sesión individual por Meet o Telegram; alcance y disponibilidad acordados por correo antes del pago.</p><div class="price">USD 45.00</div><div class="row"><a class="btn" href="mailto:zamorajose03@gmail.com?subject=Consulta%20de%20consultor%C3%ADa&amp;body=Hola%20Hanzzel%2C%0ATema%20o%20problema%3A%0AHerramientas%20actuales%3A%0AObjetivo%20de%20la%20consulta%3A%0AHorario%20y%20zona%20horaria%20preferidos%3A%0APor%20favor%20confirm%C3%A1%20disponibilidad.%0AGracias.">Consultar disponibilidad</a><a class="btn ghost" href="/partnerships/">Pilotos empresariales y alianzas</a></div></div></article></div>
+</div>
+<div class="section" id="proximas">
       <h3 data-es="Próximas secciones" data-en="Coming soon">Próximas secciones</h3>
       <article class="card" id="upcoming-antivirus" style="margin:0 0 18px;border-color:rgba(34,211,238,.35)">
         <div class="in">
@@ -483,8 +506,7 @@ Gracias.`);
       });
       const toggle = document.getElementById('langToggle');
       if(toggle){ toggle.textContent = lang === 'es' ? 'EN' : 'ES'; toggle.setAttribute('href', lang === 'es' ? '/hanzzel-store/en/' : '/hanzzel-store/'); toggle.setAttribute('aria-label',lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish'); }
-      renderList(BOOKS, document.getElementById('grid-books'), lang);
-      renderList(CONSULT, document.getElementById('grid-consult'), lang);
+
       renderList(SOON, document.getElementById('grid-soon'), lang);
     }
 
